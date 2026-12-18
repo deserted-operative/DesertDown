@@ -50,6 +50,11 @@ Where:
   - Note that to fold only some rather than all of these, a selection can be listed with the flag: `--foldable=headings,list-items,callouts`, where any of these can be omitted.
 - The `--math` flag uses [Temml](https://github.com/ronkok/Temml) to render both block and inline math in the HTML output, via MathML.
   - When not supplied, the LaTeX source is shown.
+  - Math commands can be defined in one (or more) code blocks that have `latex-commands` (case-insensitive) as the code block language.
+    - The commands are available document-wide, regardless of where the command blocks are defined.
+    - Command blocks without errors are hidden in the output, and do not affect spacing.
+  - Math blocks or command blocks that produce errors, are shown as their source, with the errors.
+    - Errors in command blocks must be resolved before commands apply throughout the input source.
 - The `--fragment` flag omits the HTML header that sets the styling and Content Security Policy (CSP). In the interest of yielding the best visual results, and benefitting from the defence-in-depth implementation approach, it is **recommended to not use this flag**.
   - If the flag is not specified, full HTML document output is the default.
 

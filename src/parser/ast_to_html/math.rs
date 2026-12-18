@@ -32,12 +32,12 @@ pub const MATH_SCRIPT: &str = include_str!("math.js");
 // Base64 encoding of SHA-256 of maths scripting, for CSP
 // WARNING: scripts/update_hashes.sh finds this constant by its name and declaration
 // changing this will require changes to the script
-pub const MATH_SCRIPT_HASH: &str = "sbQfjtA3TebdL/KrcxV6edZjg4v2VsLj5JmY9POxGV4=";
+pub const MATH_SCRIPT_HASH: &str = "cmA++YrnFT+jZGOvAuImdY9oUICjH3qCof0c96uf+40=";
 
-// Temml's Latin Modern stylesheet, with its fonts embedded as data: URIs, so the document needs no font files (generated - see temml/README.md)
+// Temml's Latin Modern stylesheet, with its fonts embedded as data: URIs, so the document needs no font files, followed by the error styling in math_errors.css (generated - see temml/README.md)
 pub const MATH_STYLING: &str = include_str!("math.css");
 
 // Base64 encoding of SHA-256 of maths styling, for CSP
 // WARNING: scripts/update_hashes.sh finds this constant by its name and declaration
 // changing this will require changes to the script
-pub const MATH_STYLING_HASH: &str = "hiRiiw6njW888IfBTSNGvD0r7wahAjttbJYgHbyMqQU=";
+pub const MATH_STYLING_HASH: &str = "Kp2qD4bTYOxSvirL2nb1RAfnRmkoZgDtvtEsd71b+1k=";
