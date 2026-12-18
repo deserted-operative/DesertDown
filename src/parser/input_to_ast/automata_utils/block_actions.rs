@@ -490,6 +490,11 @@ pub const BLOCK_ACTIONS: &[Action] = &[
         range_expression: RangeExpression::Identity,
         output_label: NodeType::CodeBlockContent,
     },
+    //code-block-content-e
+    Action {
+        range_expression: RangeExpression::Sub(1),
+        output_label: NodeType::CodeBlockContent,
+    },
     //code-block-closer-p
     Action {
         range_expression: RangeExpression::Identity,
@@ -1316,48 +1321,48 @@ pub static BLOCK_ACTION_LOOKUP: [u32; BLOCK_STATE_COUNT * ACTION_LOOKUP_WIDTH] =
       1,   1,    // I138
       1,   1,    // I139
      94,   1,    // IP48
-      1,   1,    // I140
-     99,   2,    // IC32-O-IP52
+     97,   1,    // IE8
+    100,   2,    // IC32-O-IP52
      96,   1,    // IP52
       1,   1,    // I141
       1,   1,    // I142
       1,   1,    // I143
-    101,   3,    // IC33-O-IP52
-     97,   1,    // TP25-O-Start
-     98,   1,    // IP60
+    102,   3,    // IC33-O-IP52
+     98,   1,    // TP25-O-Start
+     99,   1,    // IP60
      94,   1,    // IP56
      95,   1,    // IP100-O-IP52
       1,   1,    // I144
-    104,   1,    // IP101
+    105,   1,    // IP101
       1,   1,    // I145
-    105,   1,    // IP104
-    106,   1,    // TP26-O-Start
-    105,   1,    // IP102
-    105,   1,    // IP103
+    106,   1,    // IP104
+    107,   1,    // TP26-O-Start
+    106,   1,    // IP102
+    106,   1,    // IP103
       1,   1,    // I146
-    107,   1,    // IP105
-    108,   1,    // IP106
-    109,   1,    // IE7
-    107,   1,    // IP107
-    107,   1,    // IP112-O-IP105
-    107,   1,    // TP27-O-Start
+    108,   1,    // IP105
+    109,   1,    // IP106
+    110,   1,    // IE7
+    108,   1,    // IP107
+    108,   1,    // IP112-O-IP105
+    108,   1,    // TP27-O-Start
       1,   1,    // I150
       1,   1,    // I151
       1,   1,    // I152
-    113,   2,    // IC35-O-I146
-    115,   1,    // TP29-O-Start
-    116,   1,    // TP30-O-Start
+    114,   2,    // IC35-O-I146
+    116,   1,    // TP29-O-Start
+    117,   1,    // TP30-O-Start
       1,   1,    // I153
       1,   1,    // I154
-    119,   2,    // IC38-O-I146
+    120,   2,    // IC38-O-I146
       1,   1,    // I155
       1,   1,    // I156
       1,   1,    // I157
       1,   1,    // I158
-    121,   2,    // IC39-O-I146
-    117,   1,    // TP31-O-Start
+    122,   2,    // IC39-O-I146
+    118,   1,    // TP31-O-Start
       1,   1,    // I159
       1,   1,    // I160
-    123,   2,    // IC40-O-I146
-    118,   1,    // TP32-O-Start
+    124,   2,    // IC40-O-I146
+    119,   1,    // TP32-O-Start
 ];
