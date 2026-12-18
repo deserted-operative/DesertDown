@@ -13,6 +13,9 @@
     const isBlank = (element) =>
         element.tagName === "P" && element.childElementCount === 0 && !/\S/.test(element.textContent);
 
+    // hidden elements (ie. latex command code blocks, when maths rendering is enabled) have nothing to fold
+    const hasNothingToFold = (element) => element.hidden || isBlank(element);
+
     // takes an element, returns true if there's (non-whitespace) content at or after it and before the end or next heading of a level higher than what's passed in
     const hasContentFrom = (element, level) => {
         for (; element !== null; element = element.nextElementSibling) {
@@ -23,8 +26,8 @@
                 return false;
             }
 
-            // ignore whitespace
-            if (!isBlank(element)) {
+            // ignore whitespace and hidden elements (ie. latex command blocks)
+            if (!hasNothingToFold(element)) {
                 return true;
             }
         }
@@ -32,7 +35,7 @@
         return false;
     };
 
-    // returns the last element in a given heading section that isn't blank (or null if there isn't one)
+    // returns the last element in a given heading section that isn't blank or hidden (or null if there isn't one)
     const lastContentInSection = (heading) => {
         const level = getHeadingLevel(heading);
         let lastContent = null;
@@ -44,7 +47,7 @@
                 break;
             }
 
-            if (!isBlank(element)) {
+            if (!hasNothingToFold(element)) {
                 lastContent = element;
             }
         }

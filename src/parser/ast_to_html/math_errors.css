@@ -1,0 +1,63 @@
+/*
+    MATH ERRORS
+    styling for math (both inline and block) parse errors, and errors with command blocks
+    (scripts/update_hashes.sh appends this to the end of math.css)
+*/
+.desert-down .math-error{
+    --dd-math-error-border: color-mix(in srgb, var(--dd-red) var(--dd-colour-border-opacity), transparent);
+    border: 1px solid var(--dd-red);
+    border-color: var(--dd-math-error-border);
+    background: var(--dd-bg-secondary);
+    background: color-mix(in srgb, var(--dd-red) var(--dd-colour-bg-opacity), var(--dd-bg));
+    color: var(--dd-text);
+    font-family: monospace;
+    font-style: normal;
+    font-weight: normal;
+}
+
+/* matches inline code styling */
+.desert-down .math-inline.math-error{
+    border-radius: 3px;
+    font-size: .875em;
+    padding: .1em .35em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* matches code block styling */
+.desert-down .math-block.math-error{
+    border-radius: 6px;
+    font-size: .875em;
+    line-height: 1.5;
+    padding: .8rem 1rem;
+    text-align: left;
+}
+
+.desert-down pre.math-error{padding-bottom: .8rem}
+.desert-down pre.math-error::before{border-color: var(--dd-math-error-border)}
+
+/* the section of input that the error is about */
+.desert-down .math-error-location{
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--dd-red) 15%, transparent);
+    color: var(--dd-red);
+    text-decoration: underline wavy 1px;
+    text-underline-offset: .2em;
+}
+
+/* reason for error - on the same input line as the source for inline math, below it for blocks */
+.desert-down .math-error-reason{
+    color: var(--dd-red);
+    font-family: sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.desert-down div.math-error-reason{
+    margin-top: .8rem;
+    border-top: 1px solid var(--dd-math-error-border);
+    padding-top: .6rem;
+    font-size: .875rem;
+}

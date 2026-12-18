@@ -78,7 +78,7 @@ pub const FOLDING_SCRIPT: &str = include_str!("folding.js");
 // Base64 encododing of SHA-256 of folding scripting, for CSP
 // WARNING: scripts/update_hashes.sh finds this constant by its name and declaration
 // renaming these will require changes to the script
-pub const FOLDING_SCRIPT_HASH: &str = "JiJADJzWzfQbbq+cCD1jzpBhIld3ruqPnsOdtgwbgvo=";
+pub const FOLDING_SCRIPT_HASH: &str = "xi2qeubLsWaDUGkSdPF5W4+O4WbG+yqEBDAVa5i0iaA=";
 
 // styling for folding support in HTML
 pub const FOLDING_STYLING: &str = include_str!("folding.css");

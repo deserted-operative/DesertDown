@@ -2,7 +2,7 @@
 
 # Regenerates HTML output code derived from other files
 #
-# 1. math.css - Temml's Latin Modern stylesheet, with its fonts embedded using `data:`
+# 1. math.css - Temml's Latin Modern stylesheet, with its fonts embedded using `data:`, with math_errors.css concatenated
 # 2. CSP hashes (Base64 of SHA-256) of the scripts and styling added to HTML documents:
 #    - folding.js, folding.css                        -> folding.rs
 #    - temml/temml.min.js, math.js, math.css          -> math.rs
@@ -98,6 +98,7 @@ write_out_document() {
 
 # 1. math.css
 # the stylesheet refers to each font once, as a url() - each is replaced with the font itself, as a `data:`` URI
+# error styling (from math_errors.css) is appended, allowing a single hash to cover all Temml styling
 awk -v directory="$TEMML_DIRECTORY" -v quote="'" '
     function data_uri(font,    command, base64) {
         command = "openssl base64 -A -in \"" directory "/" font "\""
@@ -120,7 +121,7 @@ awk -v directory="$TEMML_DIRECTORY" -v quote="'" '
     }
 
     BEGIN {
-        print "/* Generated from temml/Temml-Latin-Modern.css, with its fonts (temml/Temml.woff2, temml/latinmodernmath.woff2) embedded - see temml/README.md */"
+        print "/* Generated from temml/Temml-Latin-Modern.css, with its fonts (temml/Temml.woff2, temml/latinmodernmath.woff2) embedded, and math_errors.css - see temml/README.md */"
     }
 
     {
@@ -137,6 +138,9 @@ awk -v directory="$TEMML_DIRECTORY" -v quote="'" '
     }
 ' "$TEMML_DIRECTORY/Temml-Latin-Modern.css" > "$WORKING_DIRECTORY/math.css" \
     || fail "expected each font to be referred to exactly once in $TEMML_DIRECTORY/Temml-Latin-Modern.css"
+
+printf '\n' >> "$WORKING_DIRECTORY/math.css"
+cat "$SOURCE_DIRECTORY/math_errors.css" >> "$WORKING_DIRECTORY/math.css"
 
 replace_if_changed "$WORKING_DIRECTORY/math.css" "$SOURCE_DIRECTORY/math.css"
 
