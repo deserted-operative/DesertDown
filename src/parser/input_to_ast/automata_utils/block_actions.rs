@@ -708,7 +708,7 @@ pub static BLOCK_ACTION_LOOKUP: [u32; BLOCK_STATE_COUNT * ACTION_LOOKUP_WIDTH] =
      50,   1,    // IP209
      51,   1,    // IP210
      51,   1,    // IP211-O-Start
-     51,   1,    // IP212-O-IP209
+     52,   1,    // IP212
       1,   1,    // I36
      55,   1,    // IP32
      56,   1,    // TP7-O-Start
